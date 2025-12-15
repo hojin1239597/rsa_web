@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <title>RSA Web Demo</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+
+    <body class="bg-gray-300 min-h-screen flex items-center justify-center">
+        <div class="bg-gray-100 rounded-2xl shadow-2xl w-full max-w-2xl p-8">
+            <h1 class="text-3xl font-extrabold text-center mb-6">
+                RSA 암호화 / 복호화
+            </h1>
+
+            <form method="post" class="space-y-4">
+                <textarea
+                    name="message"
+                    class="w-full h-32 p-4 rounded-xl border-2 border-gray-300 focus:ring-4 focus:ring-blue-300 text-sm"
+                    placeholder="숫자 또는 문자열 입력"
+                >
+{{ message }}</textarea
+                >
+
+                <div class="flex justify-center gap-4">
+                    <button
+                        name="action"
+                        value="encrypt"
+                        class="px-6 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 font-semibold"
+                    >
+                        암호화
+                    </button>
+
+                    <button
+                        name="action"
+                        value="decrypt"
+                        class="px-6 py-2 bg-green-600 text-white rounded-xl hover:bg-green-700 font-semibold"
+                    >
+                        복호화
+                    </button>
+                </div>
+            </form>
+
+            {% if result %}
+            <div class="mt-6 bg-white rounded-xl border p-4">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-bold">결과</span>
+                    <button
+                        onclick="copyResult()"
+                        class="text-xs px-3 py-1 bg-gray-800 text-white rounded-lg hover:bg-black"
+                    >
+                        복사
+                    </button>
+                </div>
+
+                <pre
+                    id="resultBox"
+                    class="bg-gray-50 p-3 rounded-lg text-xs break-all max-h-52 overflow-auto"
+                >
+{{ result }}</pre
+                >
+            </div>
+            {% endif %}
+        </div>
+
+        <script>
+            function copyResult() {
+                const text = document.getElementById('resultBox').innerText;
+                navigator.clipboard.writeText(text);
+                alert('복사되었습니다!');
+            }
+        </script>
+    </body>
+</html>
